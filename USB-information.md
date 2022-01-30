@@ -1,3 +1,4 @@
+```
 Bus 003 Device 008: ID 1a86:8010 QinHeng Electronics WCH-Link
 Device Descriptor:
   bLength                18
@@ -156,3 +157,4 @@ Device Descriptor:
 can't get debug descriptor: Resource temporarily unavailable
 Device Status:     0x0000
   (Bus Powered)
+```
