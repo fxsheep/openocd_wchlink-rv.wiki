@@ -1,2 +1,3 @@
 1. All bits in `hartsel` are implemented, instead of matching real number of harts.
-2. `dmstatus` and `haltsum0` still reads halted state, after performing a reset and harts running.
+2. Hart is actually running but `dmstatus` and `haltsum0` still reads halted state, after performing a reset in halted state.  
+This is possibly because halt status registers aren't resetted (together with the hart) during reset.
