@@ -12,7 +12,7 @@ This protocol has some characteristics of I2C. Specifically:
 A transaction is always initiated by the host(WCH-Link). The protocol is point-to-point, thus there's no slave address. There's no ACK/NACK either.
 
 ## Format
-|Type|START|Address|Data|Operation|Parity?|Address|Data|Operation|Parity?|STOP|
+|Type|START|Address|Data|Operation|Parity?|Address|Data|Status|Parity?|STOP|
 |-|-|-|-|-|-|-|-|-|-|-|
 |From|Host|Host|Host|Host|Host|Target|Target|Target|Target|Host|
 |Length(bit)|-|7|32|2|1|7|32|2|1|-|
