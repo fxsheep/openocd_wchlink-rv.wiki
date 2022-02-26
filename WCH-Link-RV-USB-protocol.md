@@ -16,5 +16,5 @@ Req:`81`(host to link) `08` `06` `11`(DMI reg 0x11) `00` `00` `00` `00`(always 0
 Resp:`82`(link to host) `08` `06` `11`(DMI reg 0x11) `12` `34` `56` `78` (read value 0x12345678) `00`(status)  
 
 ## DMI Write
-Req:`81`(host to link) `08` `06` `11`(DMI reg 0x11) `00` `00` `00` `00`(write value 0x12345678) `02`(00:nop 01:read 02:write)  
+Req:`81`(host to link) `08` `06` `11`(DMI reg 0x11) `12` `34` `56` `78`(write value 0x12345678) `02`(00:nop 01:read 02:write)  
 Resp:`82`(link to host) `08` `06` `11`(DMI reg 0x11) `12` `34` `56` `78` (written value is 0x12345678) `00`(status)  
