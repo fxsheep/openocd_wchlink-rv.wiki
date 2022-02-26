@@ -17,8 +17,11 @@ A transaction is always initiated by the host(WCH-Link). The protocol is point-t
 |From|Host|Host|Host|Host|Host|Target|Target|Target|Target|Host|
 |Length(bit)|-|7|32|2|1|7|32|2|1|-|
 
-Note:
-1. All fields are MSB first.
-2. Data field of read request sent from host is (always?) 0.
+Note: All fields are MSB first.
 
-As one can see, this protocol basically exposes the `dmi` (0x11) register of DTM (Debug Transport Module) in a typical JTAG implementation.  
+As one can see, this protocol basically exposes(addr+data+op/status) the `dmi` (0x11) register of DTM (Debug Transport Module) in a typical JTAG implementation.  
+
+## WCH-Link behavior
+ * When WCH-Link is booted into RISC-V mode, both `SWDIO` and `SWCLK` are first set high. The link then sends 100 ones (100 clocks with IO high), and a STOP condition(IO low, then clock high, then IO high). This is likely a wakeup sequence.
+ * When the host PC(OpenOCD) sends `Read status` command, WCH-Link will send some debug operations to the target **autonomously** to retrieve chip info. (I didn't look into it carefully. It basically consists of running some code via `progbuf` and probably reads some registers in the address space.)
+ * During normal operations, WCH-Link acts as a simple USB to DMI bridge, which fills `Host` fields above from `DMI Read(Write) Request` from PC, then sends `DMI Read(Write) Response` with data read from `Target` field (send by MCU) back to PC.
