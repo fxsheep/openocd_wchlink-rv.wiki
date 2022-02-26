@@ -12,12 +12,15 @@ This protocol has some characteristics of I2C. Specifically:
 A transaction is always initiated by the host(WCH-Link). The protocol is point-to-point, thus there's no slave address. There's no ACK/NACK either.
 
 ## Format
-|Type|START|Address|Data|Operation|Parity?|Address|Data|Status|Parity?|STOP|
+|Type|START|Address|Data|Operation|Parity1|Address|Data|Status|Parity2|STOP|
 |-|-|-|-|-|-|-|-|-|-|-|
 |From|Host|Host|Host|Host|Host|Target|Target|Target|Target|Host|
 |Length(bit)|-|7|32|2|1|7|32|2|1|-|
 
-Note: All fields are MSB first.
+Note: 
+1. All fields are MSB first.
+2. Parity1 (Host) is odd parity of Address, Data and Operation field.
+3. Parity2 (Target) is even parity of Address, Data and Status field.
 
 As one can see, this protocol basically exposes(addr+data+op/status) the `dmi` (0x11) register of DTM (Debug Transport Module) in a typical JTAG implementation.  
 
