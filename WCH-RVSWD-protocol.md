@@ -18,7 +18,7 @@ A transaction is always initiated by the host(WCH-Link). The protocol is point-t
 |Length(bit)|-|7|32|2|1|7|32|2|1|-|
 
 Note:
-1. Address and data are the ones in RISC-V Debug Module.
-2. Operation: 0:NOP 1:read 2:write.
-3. All `address` and `data` are MSB first.
-4. Data field of read request sent from host is (always?) 0.
+1. All fields are MSB first.
+2. Data field of read request sent from host is (always?) 0.
+
+As one can see, this protocol basically exposes the `dmi` (0x11) register of DTM (Debug Transport Module) in a typical JTAG implementation.  
