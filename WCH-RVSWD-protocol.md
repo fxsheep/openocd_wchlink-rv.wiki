@@ -1,3 +1,4 @@
+The following info is only **guessed** via sniffing using a logic analyzer. No further testing has been done yet!
 ## Intro
 `RVSWD` is the name of the proprietary two-wire debug interface on WCH's RISC-V MCU. Similar to ARM's `SWD` interface, `RWSWD` has two wires named `SWDIO` and `SWCLK` respectively, but the protocol is not compatible.
 
